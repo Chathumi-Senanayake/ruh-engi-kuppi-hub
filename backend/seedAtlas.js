@@ -1,7 +1,12 @@
 const mongoose = require('mongoose');
 const bcrypt = require('bcrypt');
 
-const MONGODB_URI = 'mongodb+srv://admin:1234@cluster0.xqacsep.mongodb.net/kuppihub?appName=Cluster0';
+require('dotenv').config();
+
+const MONGODB_URI = process.env.MONGODB_URI;
+if (!MONGODB_URI) {
+  throw new Error('Set MONGODB_URI before running this script');
+}
 
 const departmentsData = [
   { name: 'Electrical and Information Engineering', code: 'EE', description: 'Department of Electrical and Information Engineering' },
